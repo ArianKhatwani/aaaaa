@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Download source
         uses: actions/checkout@v4
 
-      - name: Setup Java 21
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -22,6 +22,28 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore project folders
+        shell: bash
+        run: |
+          set -e
+          mkdir -p src/main/java src/main/resources
+
+          for f in *.java; do
+            [ -f "$f" ] || continue
+            pkg=$(sed -n 's/^package[[:space:]]\+\([^;]*\);.*/\1/p' "$f" | head -n 1)
+            if [ -n "$pkg" ]; then
+              dir="src/main/java/$(echo "$pkg" | tr '.' '/')"
+              mkdir -p "$dir"
+              mv "$f" "$dir/"
+            else
+              mv "$f" src/main/java/
+            fi
+          done
+
+          for f in *.yml *.yaml *.sql; do
+            [ -f "$f" ] && mv "$f" src/main/resources/ || true
+          done
 
       - name: Build plugin
         run: gradle clean build
@@ -31,3 +53,4 @@ jobs:
         with:
           name: DiamondClans
           path: build/libs/*.jar
+
