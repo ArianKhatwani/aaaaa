@@ -1,0 +1,40 @@
+# Клановые войны. Форматы: NORMAL (очки за убийства), CAPTURE (контроль всех территорий),
+# SIEGE (осада крепости — территория типа WAR/ELITE/LEGENDARY), RESOURCE (борьба за ресурсную территорию).
+settings:
+  request-expire-seconds: 300
+  preparation-seconds: 300
+  duration-minutes: 60
+  max-participants: 10
+  min-members-per-clan: 1
+  max-concurrent-wars-per-clan: 1
+  cooldown-between-same-clans-minutes: 60
+  surrender-min-active-minutes: 5
+  score-to-win: 100
+  notify-allies: true
+points:
+  kill: 3
+  capture-interval-seconds: 30
+  per-territory-per-interval: 1
+anti-farm:
+  same-victim-cooldown-seconds: 120
+  max-kills-per-victim: 3
+rewards:
+  winner-exp: 1000
+  winner-balance: 10000
+  winner-war-points: 25
+  loser-exp: 150
+  draw-exp: 300
+# Союзники на стороне воюющих кланов: /clan war join <воюющий союзник>
+supporters:
+  max-per-side: 2
+  supporter-exp: 300       # опыт союзникам стороны-победителя
+# Военные сундуки: появляются на территории войны (форматы CAPTURE/SIEGE/RESOURCE)
+chests:
+  enabled: true
+  interval-minutes: 10
+  reward-points: 5
+  items: ["DIAMOND:4", "GOLDEN_APPLE:4"]
+# Финальный бой: в последние минуты очки за убийства умножаются
+final-battle:
+  minutes: 5
+  kill-multiplier: 2

@@ -1,0 +1,49 @@
+# Роли клана. priority — чем выше, тем старше роль.
+# Разрешения: invite, kick, edit_description, manage_treasury, start_quests,
+# declare_war, accept_war, manage_diplomacy, buy_upgrades, manage_territories,
+# manage_roles, manage_cosmetics. Значение "*" = все разрешения.
+default-role: newbie
+leader-role: leader
+roles:
+  leader:
+    name: "Лидер"
+    symbol: "★"
+    color: "&6"
+    priority: 100
+    permissions: ["*"]
+  deputy:
+    name: "Заместитель"
+    symbol: "✦"
+    color: "&e"
+    priority: 80
+    permissions: [invite, kick, edit_description, manage_treasury, start_quests, declare_war, accept_war, manage_diplomacy, buy_upgrades, manage_territories, manage_roles, manage_cosmetics]
+  general:
+    name: "Генерал"
+    symbol: "✧"
+    color: "&c"
+    priority: 60
+    permissions: [invite, kick, start_quests, declare_war, accept_war, manage_territories]
+  officer:
+    name: "Офицер"
+    symbol: "•"
+    color: "&a"
+    priority: 40
+    permissions: [invite, start_quests]
+  elite:
+    name: "Элитный участник"
+    symbol: "◆"
+    color: "&b"
+    priority: 30
+    permissions: [invite]
+  member:
+    name: "Участник"
+    symbol: ""
+    color: "&f"
+    priority: 20
+    permissions: []
+  newbie:
+    name: "Новичок"
+    symbol: ""
+    color: "&7"
+    priority: 10
+    permissions: []

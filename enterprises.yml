@@ -1,0 +1,48 @@
+# Клановые предприятия: покупаются и улучшаются за деньги казны, приносят доход в казну каждый период.
+# Доход увеличивает улучшение enterprise_income (экономическая ветка). Доход не превышает вместимость казны.
+# income — доход за ОДИН период выплат; levels — по одной записи на уровень предприятия.
+# requires-territory — тип территории (NORMAL/RESOURCE/WAR/ELITE/LEGENDARY), которую клан должен удерживать, чтобы получать доход.
+settings:
+  payout-minutes: 60
+  max-offline-periods: 24      # сколько пропущенных периодов выплачивается после простоя сервера
+types:
+  mine:
+    name: "&7Клановая шахта"
+    icon: IRON_PICKAXE
+    min-clan-level: 1
+    levels:
+      - { cost: 5000, income: 300 }
+      - { cost: 12000, income: 750 }
+      - { cost: 30000, income: 1800 }
+  farm:
+    name: "&aКлановая ферма"
+    icon: WHEAT
+    min-clan-level: 3
+    levels:
+      - { cost: 8000, income: 450 }
+      - { cost: 20000, income: 1100 }
+      - { cost: 45000, income: 2500 }
+  workshop:
+    name: "&6Мастерская"
+    icon: ANVIL
+    min-clan-level: 8
+    levels:
+      - { cost: 20000, income: 1200 }
+      - { cost: 50000, income: 3000 }
+      - { cost: 110000, income: 6500 }
+  quarry:
+    name: "&9Ресурсный карьер"
+    icon: DIAMOND_PICKAXE
+    min-clan-level: 12
+    requires-territory: RESOURCE
+    levels:
+      - { cost: 40000, income: 3000 }
+      - { cost: 100000, income: 7500 }
+      - { cost: 220000, income: 16000 }
+  trade_house:
+    name: "&dТорговый дом"
+    icon: EMERALD
+    min-clan-level: 20
+    levels:
+      - { cost: 100000, income: 8000 }
+      - { cost: 250000, income: 20000 }

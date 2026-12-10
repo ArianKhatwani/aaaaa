@@ -1,0 +1,35 @@
+# Адвент-календарь. Адвент-снеговика ставит администратор: /clanadmin newyear advent place [мир x y z]
+# Работает только пока новогодняя косметика открыта (/clanadmin newyear open|close).
+settings:
+  start: "12-01"          # первый день (месяц-день)
+  end: "12-25"            # последний день
+  allow-past-days: true   # можно открыть пропущенные дни, пока адвент идёт
+  timezone: ""            # пусто = часовой пояс сервера, например Europe/Moscow
+  allow-command: true     # /clan advent открывает календарь где угодно
+# currency — пряники; hat — id головного убора (hats.yml); items — список "МАТЕРИАЛ:кол-во"
+days:
+  1:  { currency: 100 }
+  2:  { currency: 150 }
+  3:  { currency: 200, items: ["COOKIE:16"] }
+  4:  { currency: 250 }
+  5:  { currency: 300, hat: santa }
+  6:  { currency: 350 }
+  7:  { currency: 400, items: ["COOKIE:32"] }
+  8:  { currency: 450, hat: propeller }
+  9:  { currency: 500 }
+  10: { currency: 600, items: ["GOLDEN_APPLE:2"] }
+  11: { currency: 650 }
+  12: { currency: 700, hat: elf }
+  13: { currency: 750 }
+  14: { currency: 800, items: ["COOKIE:64"] }
+  15: { currency: 900 }
+  16: { currency: 1000, hat: crown }
+  17: { currency: 1100 }
+  18: { currency: 1200, items: ["DIAMOND:3"] }
+  19: { currency: 1300, hat: wizard }
+  20: { currency: 1400 }
+  21: { currency: 1500, items: ["EMERALD:16"] }
+  22: { currency: 1600, hat: topper }
+  23: { currency: 1800 }
+  24: { currency: 2000, hat: minitree, items: ["DIAMOND:5"] }
+  25: { currency: 3000, hat: halo, items: ["ENCHANTED_GOLDEN_APPLE:1", "NETHERITE_INGOT:1"] }

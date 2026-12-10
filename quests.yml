@@ -1,0 +1,60 @@
+# Клановые задания. Типы (type):
+# KILL_PLAYERS (убийства игроков, с защитой от фарма), MINE (ломание блоков из keys; поставленные игроками не считаются),
+# KILL_MOB (keys — типы мобов), SMELT (предметы, забранные из печи; keys — материалы), EXPLORE_BIOMES (разные биомы),
+# KILL_BOSS (участие в победе над клановым боссом), DEPOSIT_BANK (взносы в казну), WAR_POINTS, WIN_WARS, CAPTURE_TERRITORY, HOLD_TERRITORY (минуты удержания, пока в зоне есть участник)
+# Прогресс общий для всех участников клана.
+settings:
+  daily-count: 3
+  weekly-count: 2
+  seasonal-count: 1
+  trial-count: 2          # особые испытания; доступны клану с улучшением clan_trials (исследовательская ветка)
+  season-length-days: 30
+templates:
+  daily:
+    pvp_10:
+      { name: "Охотник: убить 10 игроков", type: KILL_PLAYERS, target: 10, icon: IRON_SWORD, rewards: { exp: 120, balance: 1500, points: 0 } }
+    mine_iron_ore:
+      { name: "Шахтёры: добыть 300 железной руды", type: MINE, keys: [IRON_ORE, DEEPSLATE_IRON_ORE], target: 300, icon: IRON_PICKAXE, rewards: { exp: 100, balance: 1000, points: 0 } }
+    zombies_100:
+      { name: "Зачистка: убить 100 зомби", type: KILL_MOB, keys: [ZOMBIE, ZOMBIE_VILLAGER, HUSK, DROWNED], target: 100, icon: ROTTEN_FLESH, rewards: { exp: 100, balance: 1000, points: 0 } }
+    explore_3:
+      { name: "Разведка: посетить 3 биома", type: EXPLORE_BIOMES, target: 3, icon: COMPASS, rewards: { exp: 80, balance: 800, points: 0 } }
+    smelt_iron:
+      { name: "Плавильня: получить 300 железных слитков", type: SMELT, keys: [IRON_INGOT], target: 300, icon: FURNACE, rewards: { exp: 100, balance: 1000, points: 0 } }
+    deposit_5000:
+      { name: "Вклад: внести 5000 в казну", type: DEPOSIT_BANK, target: 5000, icon: GOLD_INGOT, rewards: { exp: 100, balance: 0, points: 0 } }
+  weekly:
+    pvp_25:
+      { name: "Война за славу: убить 25 игроков", type: KILL_PLAYERS, target: 25, icon: DIAMOND_SWORD, rewards: { exp: 500, balance: 6000, points: 1 } }
+    diamonds_500:
+      { name: "Алмазная лихорадка: добыть 500 алмазной руды", type: MINE, keys: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE], target: 500, icon: DIAMOND, rewards: { exp: 600, balance: 8000, points: 1 } }
+    debris_100:
+      { name: "Глубины Нижнего мира: добыть 100 древних обломков", type: MINE, keys: [ANCIENT_DEBRIS], target: 100, icon: NETHERITE_SCRAP, rewards: { exp: 700, balance: 9000, points: 2 } }
+    endermen_50:
+      { name: "Взгляд в глаза: убить 50 эндерменов", type: KILL_MOB, keys: [ENDERMAN], target: 50, icon: ENDER_PEARL, rewards: { exp: 500, balance: 6000, points: 1 } }
+    explore_5:
+      { name: "Картографы: посетить 5 биомов", type: EXPLORE_BIOMES, target: 5, icon: FILLED_MAP, rewards: { exp: 400, balance: 4000, points: 1 } }
+    boss_1:
+      { name: "Охота на босса: участвовать в победе над клановым боссом", type: KILL_BOSS, target: 1, icon: WITHER_SKELETON_SKULL, rewards: { exp: 600, balance: 6000, points: 1 } }
+    hold_15:
+      { name: "Стойкость: удерживать территорию 15 минут", type: HOLD_TERRITORY, target: 15, icon: SHIELD, rewards: { exp: 500, balance: 5000, points: 1 } }
+    capture_1:
+      { name: "Экспансия: захватить территорию", type: CAPTURE_TERRITORY, target: 1, icon: WHITE_BANNER, rewards: { exp: 500, balance: 5000, points: 1 } }
+  seasonal:
+    iron_1000:
+      { name: "Сезон железа: получить 1000 железных слитков", type: SMELT, keys: [IRON_INGOT], target: 1000, icon: IRON_BLOCK, rewards: { exp: 2500, balance: 30000, points: 4 } }
+    wars_3:
+      { name: "Сезон войн: выиграть 3 войны", type: WIN_WARS, target: 3, icon: NETHERITE_SWORD, rewards: { exp: 3000, balance: 40000, points: 5 } }
+    kills_100:
+      { name: "Сезон охоты: убить 100 игроков", type: KILL_PLAYERS, target: 100, icon: SKELETON_SKULL, rewards: { exp: 3000, balance: 40000, points: 5 } }
+  trial:
+    trial_pvp:
+      { name: "Испытание клинка: убить 60 игроков", type: KILL_PLAYERS, target: 60, icon: NETHERITE_SWORD, rewards: { exp: 2500, balance: 30000, points: 3 } }
+    trial_boss:
+      { name: "Испытание титана: победить 2 клановых боссов", type: KILL_BOSS, target: 2, icon: WITHER_SKELETON_SKULL, rewards: { exp: 3000, balance: 35000, points: 3 } }
+    trial_hold:
+      { name: "Испытание стойкости: удерживать территорию 60 минут", type: HOLD_TERRITORY, target: 60, icon: SHIELD, rewards: { exp: 2500, balance: 30000, points: 3 } }
+    trial_debris:
+      { name: "Испытание шахтёров: добыть 200 древних обломков", type: MINE, keys: [ANCIENT_DEBRIS], target: 200, icon: NETHERITE_SCRAP, rewards: { exp: 2800, balance: 32000, points: 3 } }
+    trial_war:
+      { name: "Испытание полководца: набрать 300 очков войны", type: WAR_POINTS, target: 300, icon: GOLDEN_SWORD, rewards: { exp: 3000, balance: 35000, points: 4 } }

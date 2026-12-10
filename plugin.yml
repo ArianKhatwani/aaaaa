@@ -1,0 +1,58 @@
+name: DiamondClans
+version: '${version}'
+main: ru.diamondsmp.clans.DiamondClans
+api-version: '1.21'
+authors: [DiamondSMP]
+description: Клановая система DiamondSMP
+softdepend: [PlaceholderAPI, Vault]
+commands:
+  clan:
+    description: Основная команда кланов
+    aliases: [clans, c]
+    permission: diamondclans.use
+  clanadmin:
+    description: Администрирование кланов
+    aliases: [cadmin]
+    permission: diamondclans.admin
+permissions:
+  diamondclans.use:
+    default: true
+  diamondclans.admin:
+    default: op
+    children:
+      diamondclans.admin.reload: true
+      diamondclans.admin.create: true
+      diamondclans.admin.delete: true
+      diamondclans.admin.level: true
+      diamondclans.admin.exp: true
+      diamondclans.admin.setpoints: true
+      diamondclans.admin.addmember: true
+      diamondclans.admin.removemember: true
+      diamondclans.admin.setleader: true
+      diamondclans.admin.stats: true
+      diamondclans.admin.bank: true
+      diamondclans.admin.war: true
+      diamondclans.admin.reset: true
+      diamondclans.admin.territory: true
+      diamondclans.admin.event: true
+      diamondclans.admin.newyear: true
+      diamondclans.admin.cosmetic: true
+      diamondclans.admin.token: true
+  diamondclans.admin.reload: { default: op }
+  diamondclans.admin.create: { default: op }
+  diamondclans.admin.delete: { default: op }
+  diamondclans.admin.level: { default: op }
+  diamondclans.admin.exp: { default: op }
+  diamondclans.admin.setpoints: { default: op }
+  diamondclans.admin.addmember: { default: op }
+  diamondclans.admin.removemember: { default: op }
+  diamondclans.admin.setleader: { default: op }
+  diamondclans.admin.stats: { default: op }
+  diamondclans.admin.bank: { default: op }
+  diamondclans.admin.war: { default: op }
+  diamondclans.admin.reset: { default: op }
+  diamondclans.admin.territory: { default: op }
+  diamondclans.admin.event: { default: op }
+  diamondclans.admin.newyear: { default: op }
+  diamondclans.admin.cosmetic: { default: op }
+  diamondclans.admin.token: { default: op }

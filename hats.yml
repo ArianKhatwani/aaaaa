@@ -1,0 +1,15 @@
+# Объёмные головные уборы (3D из Display-сущностей). Видны всем, кроме владельца (чтобы не закрывали обзор).
+# Геометрия задана в коде, здесь — названия, значки и способ получения.
+# seasonal: true — работают только пока администратор держит новогоднюю косметику открытой (/clanadmin newyear open|close).
+settings:
+  y-offset: 0.02          # подстройка высоты, если шляпа «парит» или «тонет» (в блоках)
+hats:
+  santa:      { name: "Шапка Деда Мороза",   icon: RED_WOOL,          seasonal: true,  how: "Адвент-календарь, день 5" }
+  elf:        { name: "Колпак эльфа",         icon: GREEN_CONCRETE,    seasonal: true,  how: "Адвент-календарь, день 12" }
+  crown:      { name: "Золотая корона",       icon: GOLDEN_HELMET,     seasonal: true,  how: "Адвент-календарь, день 16" }
+  topper:     { name: "Цилиндр",              icon: BLACK_CONCRETE,    seasonal: true,  how: "Адвент-календарь, день 22" }
+  wizard:     { name: "Колпак волшебника",    icon: PURPLE_CONCRETE,   seasonal: true,  how: "Адвент-календарь, день 19" }
+  halo:       { name: "Сияющий нимб",         icon: GLOWSTONE,         seasonal: true,  how: "Адвент-календарь, день 25" }
+  propeller:  { name: "Кепка с пропеллером",  icon: PINK_CONCRETE,     seasonal: true,  how: "Адвент-календарь, день 8" }
+  minitree:   { name: "Ёлочка на голове",     icon: SPRUCE_SAPLING,    seasonal: true,  how: "Адвент-календарь, день 24" }
+  diamond_crown: { name: "Алмазная корона",   icon: DIAMOND_BLOCK,     seasonal: false, how: "Обмен Алмазного токена или администратор" }

@@ -1,0 +1,20 @@
+# Опыт до следующего уровня = round(base * level ^ exponent), либо значение из overrides.
+max-level: 50
+formula:
+  base: 400
+  exponent: 1.5
+overrides: {}
+default-points: 1
+# Лимит участников: базовый (config.yml) + сумма бонусов за достигнутые уровни
+member-limit-bonus:
+  15: 5
+  30: 5
+  50: 10
+rewards:
+  5:  { points: 3, balance: 2000, note: "Бонус 5 уровня" }
+  10: { points: 3, balance: 5000, note: "Бонус 10 уровня" }
+  15: { points: 3, balance: 7500, note: "+5 слотов участников" }
+  20: { points: 4, balance: 10000, note: "Бонус 20 уровня" }
+  30: { points: 5, balance: 20000, note: "+5 слотов участников" }
+  40: { points: 5, balance: 30000, note: "Бонус 40 уровня" }
+  50: { points: 10, balance: 100000, note: "Максимальный статус клана" }

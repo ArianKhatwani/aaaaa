@@ -1,0 +1,141 @@
+# Древо развития. Очки развития клан получает за уровни (levels.yml).
+# costs[i] — цена уровня i+1; values[i] — суммарное значение эффекта на уровне i+1.
+# required-clan-level[i] — минимальный уровень клана для покупки уровня i+1 (необязательно).
+# requires-upgrade — {id, level} (необязательно).
+# Поддерживаемые эффекты: pvp-exp-percent, bank-capacity, member-slots, market-fee-reduction, war-kill-bonus,
+# war-win-points, territory-defense-seconds, territory-reward-percent, quest-reward-percent, ally-slots, event-reward-percent.
+categories:
+  military:
+    name: "&cВоенная ветка"
+    icon: IRON_SWORD
+    min-clan-level: 1
+  economy:
+    name: "&6Экономическая ветка"
+    icon: GOLD_INGOT
+    min-clan-level: 1
+  social:
+    name: "&aСоциальная ветка"
+    icon: PLAYER_HEAD
+    min-clan-level: 10
+  defense:
+    name: "&9Защитная ветка"
+    icon: SHIELD
+    min-clan-level: 1
+  research:
+    name: "&bИсследовательская ветка"
+    icon: ENCHANTED_BOOK
+    min-clan-level: 10
+upgrades:
+  pvp_exp:
+    category: military
+    name: "&cБоевой опыт"
+    icon: DIAMOND_SWORD
+    description: "+{value}% опыта клана за PvP"
+    effect: pvp-exp-percent
+    costs: [1, 2, 3, 4, 5]
+    values: [5, 10, 15, 20, 25]
+  treasury_capacity:
+    category: economy
+    name: "&6Вместимость казны"
+    icon: CHEST
+    description: "+{value} к вместимости казны"
+    effect: bank-capacity
+    costs: [1, 2, 3, 4, 5]
+    values: [50000, 150000, 400000, 1000000, 2500000]
+  member_slots:
+    category: social
+    name: "&aДополнительные слоты"
+    icon: PLAYER_HEAD
+    description: "+{value} слотов участников"
+    effect: member-slots
+    costs: [2, 3, 4]
+    values: [2, 4, 6]
+    required-clan-level: [10, 15, 20]
+    requires-upgrade: { id: treasury_capacity, level: 1 }
+  market_fee:
+    category: economy
+    name: "&6Торговые связи"
+    icon: EMERALD
+    description: "Комиссия кланового рынка снижена на {value}%"
+    effect: market-fee-reduction
+    costs: [2, 3, 4]
+    values: [1, 2, 3]
+    required-clan-level: [5, 10, 15]
+  war_kill_bonus:
+    category: military
+    name: "&cБоевой азарт"
+    icon: GOLDEN_SWORD
+    description: "+{value} очк. войны за каждое убийство"
+    effect: war-kill-bonus
+    costs: [2, 3, 4]
+    values: [1, 2, 3]
+    required-clan-level: [3, 8, 15]
+  war_win_points:
+    category: military
+    name: "&cТрофеи победы"
+    icon: NETHERITE_SWORD
+    description: "+{value} очков войны за победу в войне"
+    effect: war-win-points
+    costs: [2, 3, 4]
+    values: [10, 25, 50]
+    required-clan-level: [5, 10, 20]
+  quest_rewards:
+    category: economy
+    name: "&6Щедрые заказчики"
+    icon: WRITABLE_BOOK
+    description: "+{value}% наград за клановые задания"
+    effect: quest-reward-percent
+    costs: [1, 2, 3, 4, 5]
+    values: [5, 10, 15, 20, 25]
+  territory_defense:
+    category: defense
+    name: "&9Укреплённые рубежи"
+    icon: IRON_BARS
+    description: "Захват ваших территорий занимает на {value} с дольше"
+    effect: territory-defense-seconds
+    costs: [1, 2, 3, 4, 5]
+    values: [15, 30, 45, 60, 90]
+  territory_rewards:
+    category: defense
+    name: "&9Богатые угодья"
+    icon: HAY_BLOCK
+    description: "+{value}% наград за удержание территорий"
+    effect: territory-reward-percent
+    costs: [1, 2, 3, 4, 5]
+    values: [10, 20, 30, 40, 50]
+    required-clan-level: [1, 5, 10, 15, 20]
+  ally_slots:
+    category: social
+    name: "&aДипломатические связи"
+    icon: LEAD
+    description: "+{value} слотов союзников"
+    effect: ally-slots
+    costs: [3, 5]
+    values: [1, 2]
+    required-clan-level: [10, 20]
+  event_rewards:
+    category: research
+    name: "&bОхотники за наградами"
+    icon: ENDER_EYE
+    description: "+{value}% наград клановых событий и боссов"
+    effect: event-reward-percent
+    costs: [2, 3, 4, 5]
+    values: [10, 20, 30, 50]
+  enterprise_income:
+    category: economy
+    name: "&6Деловая хватка"
+    icon: GOLD_BLOCK
+    description: "+{value}% дохода клановых предприятий"
+    effect: enterprise-income-percent
+    costs: [2, 3, 4, 5]
+    values: [10, 20, 30, 50]
+    required-clan-level: [5, 10, 15, 20]
+  clan_trials:
+    category: research
+    name: "&bОсобые испытания"
+    icon: ENCHANTED_BOOK
+    description: "Открывает особые клановые испытания (еженедельные, с крупными наградами)"
+    effect: trial-access
+    costs: [3]
+    values: [1]
+    required-clan-level: [10]

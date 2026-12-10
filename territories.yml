@@ -1,0 +1,22 @@
+# Территории — отдельная механика, не приват обычного мира: ничего не защищают от строительства/разрушения.
+settings:
+  reward-interval-seconds: 600
+  max-per-clan: 3
+  capture-exp: 150             # опыт за захват у другого клана
+  capture-exp-cooldown-seconds: 3600
+  min-attackers: 1
+  allies-can-capture: false
+# Типы: размеры, время захвата и награды за удержание (за каждый интервал)
+types:
+  NORMAL:    { name: "Обычная",     color: "&7", radius: 40, capture-seconds: 120, reward-exp: 10,  reward-balance: 200 }
+  RESOURCE:  { name: "Ресурсная",   color: "&a", radius: 50, capture-seconds: 180, reward-exp: 15,  reward-balance: 500 }
+  WAR:       { name: "Военная",     color: "&c", radius: 45, capture-seconds: 240, reward-exp: 25,  reward-balance: 400 }
+  ELITE:     { name: "Элитная",     color: "&d", radius: 40, capture-seconds: 300, reward-exp: 40,  reward-balance: 800 }
+  LEGENDARY: { name: "Легендарная", color: "&6", radius: 35, capture-seconds: 480, reward-exp: 80,  reward-balance: 1500 }
+# Лимиты на клан по типам (необязательно)
+type-limits:
+  LEGENDARY: 1
+  ELITE: 1
+# Территории создаются командой /clanadmin territory create <id> <тип> [радиус] — в вашей текущей позиции.
+# Можно задать вручную: name, type, world, x, z, radius, capture-seconds, reward-exp, reward-balance
+territories: {}

@@ -1,0 +1,32 @@
+# Косметика клана. Не даёт боевых преимуществ.
+emblems:
+  diamond: { name: "Алмаз", icon: DIAMOND }
+  sword:   { name: "Меч", icon: IRON_SWORD }
+  shield:  { name: "Щит", icon: SHIELD }
+  crown:   { name: "Корона", icon: GOLDEN_HELMET }
+  skull:   { name: "Череп", icon: SKELETON_SKULL }
+  star:    { name: "Звезда", icon: NETHER_STAR }
+  dragon:  { name: "Дракон", icon: DRAGON_HEAD }
+  trident: { name: "Трезубец", icon: TRIDENT }
+# Эффекты повышения уровня и победы в войне (min-level — уровень клана для разблокировки)
+effects:
+  totem:   { name: "Тотем",    particle: TOTEM_OF_UNDYING, min-level: 1 }
+  hearts:  { name: "Сердца",   particle: HEART,            min-level: 10 }
+  flame:   { name: "Пламя",    particle: FLAME,            min-level: 20 }
+  magic:   { name: "Магия",    particle: ENCHANT,          min-level: 30 }
+  endrod:  { name: "Звёздный свет", particle: END_ROD,     min-level: 40 }
+  soul:    { name: "Души",     particle: SOUL_FIRE_FLAME,  min-level: 50 }
+default-effect: totem
+# Цвет рамки GUI
+gui-fillers:
+  BLACK_STAINED_GLASS_PANE: { name: "Чёрный", min-level: 1 }
+  GRAY_STAINED_GLASS_PANE: { name: "Серый", min-level: 1 }
+  BLUE_STAINED_GLASS_PANE: { name: "Синий", min-level: 5 }
+  RED_STAINED_GLASS_PANE: { name: "Красный", min-level: 5 }
+  LIME_STAINED_GLASS_PANE: { name: "Зелёный", min-level: 10 }
+  PURPLE_STAINED_GLASS_PANE: { name: "Фиолетовый", min-level: 15 }
+  ORANGE_STAINED_GLASS_PANE: { name: "Оранжевый", min-level: 20 }
+# Клановый баннер (он же флаг): лидер сохраняет баннер из руки, участники получают копию
+banner:
+  cost: 2000
+  cooldown-seconds: 3600

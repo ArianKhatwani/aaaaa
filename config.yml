@@ -1,0 +1,109 @@
+# DiamondClans 1.0.0 — основная конфигурация
+settings:
+  prefix: "&8[&bКланы&8] &7"
+
+clan:
+  name-min: 3
+  name-max: 16
+  tag-min: 2
+  tag-max: 5
+  create-cost: 5000
+  base-max-members: 10
+  invite-expire-seconds: 60
+  default-color: "&b"
+  allowed-colors: ["&b", "&a", "&c", "&d", "&e", "&6", "&9", "&5", "&3", "&2", "&4", "&f", "&7"]
+  description-max: 64
+  rename-cost: 10000
+  max-custom-roles: 5
+  rename-cooldown-hours: 72
+
+economy:
+  # internal — собственная валюта плагина, vault — валюта вашего Vault-совместимого плагина экономики
+  provider: internal
+  # Название валюты в сообщениях
+  currency-name: "пряников"   # валюта клана: «пряники» (подставляется после числа: 5000 пряников)
+  starting-balance: 10000
+
+exp:
+  pvp-kill: 25
+  require-victim-clan: true
+  anti-farm:
+    same-victim-cooldown-seconds: 900
+    max-kills-per-victim-per-hour: 2
+    max-pvp-exp-per-clan-per-hour: 1500
+    block-same-ip: true
+
+levelup:
+  broadcast: true
+  broadcast-min-level: 2
+  sound: "ui.toast.challenge_complete"   # ключ звука Minecraft
+  particle: "TOTEM_OF_UNDYING"
+  particle-count: 60
+
+tab:
+  enabled: true
+  overhead: true            # префикс клана над головой
+  # %clan_color% %clan_tag% %clan_name% %clan_level% %player_name%
+  formats:
+    leader: "&8[%clan_color%%clan_tag%&8] &6★ &f%player_name%"
+    deputy: "&8[%clan_color%%clan_tag%&8] &e✦ &f%player_name%"
+    default: "&8[%clan_color%%clan_tag%&8] &f%player_name%"
+    no-clan: "%player_name%"
+
+chat:
+  enabled: true
+  format: "&8[%clan_color%%clan_tag%&8] &f%player_name%&7: &f"
+  format-leader: "&8[%clan_color%%clan_tag%&8] &6★ &f%player_name%&7: &f"
+  no-clan-format: "&f%player_name%&7: &f"
+
+cosmetics:
+  leader-join-message: true
+  leader-join-format: "&6★ Лидер клана &8[%clan_color%%clan_tag%&8] &f%player_name% &6зашёл на сервер!"
+
+gui:
+  confirm-kick-by-shift-right-click: true
+
+bank:
+  base-capacity: 100000
+  max-single-operation: 1000000000
+  # Суточный лимит снятия на игрока (лидер без лимита). 0 = без лимита
+  withdraw-daily-limit: 50000
+  # Опыт клана за взносы: за каждые N внесённых, с суточным лимитом (защита от deposit/withdraw-фарма)
+  deposit-exp-per-amount: 1000
+  deposit-exp: 1
+  deposit-exp-daily-cap: 200
+  history-size: 10
+  # Клановые сборы
+  max-dues: 10000
+  dues-period-hours: 24
+  dues-online-only: true
+  # Награда за достижение финансовой цели
+  goal-reward-max-exp: 500
+  goal-reward-cooldown-hours: 24
+
+diplomacy:
+  max-allies: 3
+  change-cooldown-seconds: 600
+  request-expire-seconds: 300
+  friendly-fire-same-clan: false
+  friendly-fire-allies: false
+
+rankings:
+  size: 10
+  # Интеграция голограмм: плагин-интеграция вызывает RankingManager.registerHologramIntegration(...)
+  holograms-update-seconds: 60
+  holograms:
+    spawn_level: { category: level, size: 10 }
+
+market:
+  min-role-priority: 20        # Новичок (10) продавать не может
+  max-offers-per-member: 5
+  min-price: 1
+  max-price: 100000000
+  base-fee-percent: 5          # комиссия идёт в казну клана; снижается улучшением market_fee
+  daily-purchase-limit: 500000 # лимит покупок на игрока за 24 ч
+  history-size: 10
+  # Заказы казны на покупку ресурсов у участников
+  max-orders-per-clan: 5
+  max-order-amount: 4096
+  blacklist: [BEDROCK, BARRIER, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK, STRUCTURE_BLOCK, JIGSAW, DEBUG_STICK, LIGHT]

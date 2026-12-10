@@ -1,0 +1,77 @@
+# Клановые события. Одновременно идёт одно событие.
+# Запуск: /clanadmin event start <boss|chest|tournament>, автозапуск — settings.auto-interval-minutes (0 = выключен).
+# Типы: boss, chest, tournament, raid, expedition, defense.
+settings:
+  auto-interval-minutes: 0
+  auto-types: [BOSS, CHEST, TOURNAMENT, RAID, EXPEDITION, DEFENSE]
+  center-world: ""        # пусто = основной мир
+  center-x: 0
+  center-z: 0
+  radius: 200             # случайная точка появления в этом радиусе от центра
+boss:
+  entity: RAVAGER
+  name: "&c&lКлановый босс"
+  health: 1500
+  duration-minutes: 20
+  min-clan-damage: 100
+  min-player-damage: 50
+  places:
+    1: { exp: 1500, balance: 15000 }
+    2: { exp: 900, balance: 8000 }
+    3: { exp: 500, balance: 4000 }
+  participation: { exp: 200, balance: 1000 }
+  items: ["NETHERITE_SCRAP:2", "DIAMOND:8", "EXPERIENCE_BOTTLE:16"]   # игрокам кланов-призёров
+chest:
+  duration-minutes: 15
+  reward:
+    exp: 600
+    balance: 8000
+    items: ["DIAMOND:16", "EMERALD:32", "ENCHANTED_GOLDEN_APPLE:1", "NETHERITE_INGOT:1"]
+tournament:
+  duration-minutes: 15
+  max-kills-per-victim: 3
+  min-score: 3
+  places:
+    1: { exp: 1200, balance: 12000 }
+    2: { exp: 700, balance: 6000 }
+    3: { exp: 400, balance: 3000 }
+# ---------- рейд: несколько волн мобов, кланы соревнуются по числу убийств ----------
+# Дропа и опыта с мобов событий нет (защита от фарма).
+raid:
+  duration-minutes: 20
+  health-multiplier: 1.5
+  min-clan-kills: 5
+  waves:
+    - ["ZOMBIE:8", "SKELETON:4"]
+    - ["PILLAGER:6", "VINDICATOR:3"]
+    - ["WITHER_SKELETON:4", "BLAZE:3", "RAVAGER:1"]
+  places:
+    1: { exp: 1500, balance: 15000 }
+    2: { exp: 900, balance: 8000 }
+    3: { exp: 500, balance: 4000 }
+# ---------- экспедиция: контрольные точки в опасной зоне, побеждает клан с наибольшим числом точек ----------
+expedition:
+  checkpoints: 5
+  claim-radius: 6
+  duration-minutes: 25
+  health-multiplier: 1.3
+  mobs-per-checkpoint: ["ZOMBIE:4", "SKELETON:3"]
+  places:
+    1: { exp: 1400, balance: 14000 }
+    2: { exp: 800, balance: 7000 }
+    3: { exp: 450, balance: 3500 }
+# ---------- оборона крепости: волны атакуют удерживаемую крепость (территория типа WAR/ELITE/LEGENDARY) ----------
+defense:
+  duration-minutes: 15
+  fortress-hp: 100
+  damage-per-mob-per-second: 0.4
+  health-multiplier: 1.2
+  fortress-types: [WAR, ELITE, LEGENDARY]
+  waves:
+    - ["ZOMBIE:10", "SKELETON:5"]
+    - ["PILLAGER:6", "VINDICATOR:4"]
+    - ["VEX:6", "RAVAGER:2"]
+  reward: { exp: 1200, balance: 12000 }
+  helper: { min-kills: 5, exp: 400 }      # опыт другим кланам, помогавшим обороне
+  penalty-percent: 5                      # при провале клан теряет % казны
+  penalty-max: 20000

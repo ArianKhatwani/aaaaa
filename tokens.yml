@@ -1,0 +1,16 @@
+# Алмазный токен: редчайший трофей с убийства мобов (по аналогии с пиратским токеном из Fortnite).
+enabled: true
+chance-denominator: 137500        # шанс 1 к 137 500 за каждое подходящее убийство моба
+max-per-player-per-day: 1         # защита от аномалий; 0 = без ограничения
+broadcast: true
+# Мобы, появившиеся этими способами, токен не дают (защита от ферм)
+exclude-spawn-reasons: [SPAWNER, SPAWNER_EGG, CUSTOM, BREEDING, EGG, DISPENSE_EGG, SLIME_SPLIT, BUILD_SNOWMAN, BUILD_IRONGOLEM, BUILD_WITHER, CURED, INFECTION, DROWNED, DUPLICATION, SHEARED, SILVERFISH_BLOCK, SPELL, MOUNT, JOCKEY, TRAP]
+# Обмен токена (ПКМ с токеном в руке)
+redeem:
+  currency: 100000
+  clan-exp: 5000
+  hat: diamond_crown              # эксклюзивный убор
+animation:
+  duration-ticks: 140
+  fireworks: 6
+  beam-height: 30

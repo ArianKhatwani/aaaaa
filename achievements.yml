@@ -1,0 +1,18 @@
+# Достижения клана. stat — счётчик: created, kills, wins, wars_won, territories_captured, quests_completed,
+# total_joins, level, war_points, treasury (баланс казны).
+# rewards: exp, points, balance, title (id титула; выбирается командой /clan title <id>)
+achievements:
+  first_clan:     { name: "Первый клан", description: "Основать клан", icon: WHITE_BANNER, stat: created, target: 1, rewards: { exp: 50, points: 1, title: "Основатель" } }
+  first_win:      { name: "Первая победа", description: "Выиграть первую войну", icon: IRON_SWORD, stat: wars_won, target: 1, rewards: { exp: 200, points: 1 } }
+  wins_10:        { name: "Закалённые бойцы", description: "Выиграть 10 войн", icon: DIAMOND_SWORD, stat: wars_won, target: 10, rewards: { exp: 1500, points: 3, title: "Непобедимые" } }
+  wins_100:       { name: "Легенда войн", description: "Выиграть 100 войн", icon: NETHERITE_SWORD, stat: wars_won, target: 100, rewards: { exp: 10000, points: 10, balance: 100000, title: "Легенда войн" } }
+  first_capture:  { name: "Первый захват", description: "Захватить территорию", icon: RED_BANNER, stat: territories_captured, target: 1, rewards: { exp: 300, points: 1 } }
+  kills_1000:     { name: "Тысяча убийств", description: "Совершить 1000 убийств игроков", icon: SKELETON_SKULL, stat: kills, target: 1000, rewards: { exp: 5000, points: 5, title: "Кровавые" } }
+  quests_1000:    { name: "Трудяги", description: "Выполнить 1000 клановых заданий", icon: WRITABLE_BOOK, stat: quests_completed, target: 1000, rewards: { exp: 8000, points: 8, title: "Трудяги" } }
+  quests_25:      { name: "Исполнительные", description: "Выполнить 25 клановых заданий", icon: BOOK, stat: quests_completed, target: 25, rewards: { exp: 800, points: 2 } }
+  members_100:    { name: "Большая семья", description: "100 участников за всю историю клана", icon: PLAYER_HEAD, stat: total_joins, target: 100, rewards: { exp: 3000, points: 4, title: "Большая семья" } }
+  max_level:      { name: "Империя", description: "Достичь максимального уровня клана", icon: NETHER_STAR, stat: level, target: 50, rewards: { exp: 0, points: 10, balance: 200000, title: "Империя" } }
+  rich:           { name: "Золотая казна", description: "Накопить 1 000 000 в казне", icon: GOLD_BLOCK, stat: treasury, target: 1000000, rewards: { exp: 2000, points: 3, title: "Богатейшие" } }
+  boss_slayer:    { name: "Убийца босса", description: "Победить клановых боссов (урон выше минимума)", icon: WITHER_SKELETON_SKULL, stat: boss_kills, target: 1, rewards: { exp: 500, points: 2, title: "Убийцы боссов" } }
+  event_winner:   { name: "Победители событий", description: "Побеждать в клановых событиях 10 раз", icon: GOLDEN_CHESTPLATE, stat: events_won, target: 10, rewards: { exp: 2000, points: 3, title: "Триумфаторы" } }
+  industrialist:  { name: "Промышленники", description: "Заработать 500 000 на предприятиях", icon: BLAST_FURNACE, stat: enterprise_income, target: 500000, rewards: { exp: 2500, points: 3, title: "Промышленники" } }
